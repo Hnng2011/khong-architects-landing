@@ -24,7 +24,6 @@ const {
 const canonicalUrl = `https://khongvietnam.com${canonicalPath}`;
 
 const navItems = [
-  { label: "Home", href: "/" },
   { label: "Project", href: "/project/" },
   { label: "Concept", href: "/concept/" },
   { label: "Prize", href: "/prize/" },
@@ -79,6 +78,19 @@ const contact = {
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
+      <a
+        class={`nav-brand ${active === "Home" ? "active" : ""}`}
+        href="/"
+        aria-label="KHONG architects — back to home"
+      >
+        <img
+          src="/hotlink-ok/khong-logo-mark.png"
+          alt=""
+          width="434"
+          height="485"
+          decoding="async"
+        />
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         {
           navItems.map((item) => (
@@ -200,7 +212,7 @@ const contact = {
     border: 0;
   }
 
-  /* ── Header: menu pinned top-right (desktop reference layout) ── */
+  /* ── Header: small brand logo left, menu pinned top-right (desktop reference layout) ── */
   .site-header {
     position: relative;
     z-index: 10;
@@ -211,6 +223,29 @@ const contact = {
     display: flex;
     justify-content: flex-end;
     align-items: flex-start;
+  }
+
+  .nav-brand {
+    margin-right: auto; /* push the brand to the far left, nav stays right */
+    display: block;
+    line-height: 0;
+    transition: opacity 140ms ease;
+  }
+
+  .nav-brand img {
+    display: block;
+    width: auto;
+    height: clamp(2.1rem, 4.2vh, 3rem);
+    object-fit: contain;
+  }
+
+  .nav-brand:hover {
+    opacity: 0.72;
+  }
+
+  /* Landing keeps its big centered logo as the home link — hide the small mark there */
+  .home-page .nav-brand {
+    display: none;
   }
 
   .site-nav {
@@ -242,6 +277,7 @@ const contact = {
   /* ── Main fills remaining height ── */
   .site-main {
     flex: 1;
+    min-height: 0; /* let flex shrink so inner containers scroll instead of pushing body/footer out */
     display: flex;
     flex-direction: column;
     position: relative;
@@ -326,10 +362,6 @@ const contact = {
       gap: 0.7rem;
       font-size: 26px;
       text-align: center;
-    }
-
-    .home-page .site-nav .nav-home {
-      display: none;
     }
 
     .home-page .nav-concept {

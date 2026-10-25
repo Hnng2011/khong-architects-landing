@@ -28,3 +28,6 @@ wrangler.toml
 # OS files
 .DS_Store
 Thumbs.db
+
+# Verification screenshots (local only)
+shots/

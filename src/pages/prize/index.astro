@@ -1,0 +1,498 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { prizes } from "../../data/prizes.js";
+
+const prize = prizes[0];
+
+const ogImage = `https://khongvietnam.com${prize.image}`;
+---
+
+<Layout
+  title={`Prize — ${prize.award} ${prize.competition} ${prize.edition} | KHONG architects`}
+  description={`${prize.award} (${prize.awardJa}) at the ${prize.competition}, ${prize.edition} edition (${prize.year}) — theme "${prize.theme}". Entry by ${prize.members
+    .map((m) => m.name)
+    .join(" & ")}, ${prize.organization}.`}
+  canonicalPath="/prize/"
+  active="Prize"
+>
+  <Fragment slot="structured-data">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: `${prize.award} — ${prize.competition} ${prize.edition} (${prize.year})`,
+        description: prize.description,
+        image: ogImage,
+        url: "https://khongvietnam.com/prize/",
+        creator: {
+          "@type": "Organization",
+          name: prize.organization,
+        },
+        award: `${prize.award} (${prize.awardJa})`,
+        datePublished: prize.year,
+      })}
+    ></script>
+  </Fragment>
+
+  <div class="prize-container">
+    <div class="prize-grid">
+      <!-- Text cell -->
+      <div class="prize-text-cell">
+        <p class="eyebrow">Prize</p>
+        <h1 class="prize-title">
+          {prize.award}
+          <span class="prize-title-ja" aria-hidden="true">{prize.awardJa}</span>
+        </h1>
+        <p class="prize-competition">
+          {prize.competition}<br />
+          <span class="competition-meta">
+            {prize.competitionJa} · {prize.year}
+          </span>
+        </p>
+        <p class="prize-theme">
+          <strong>Chủ đề:</strong> {prize.theme}
+        </p>
+
+        <div class="prize-info-block">
+          <h2 class="section-subtitle">Nhóm tác giả:</h2>
+          <ul class="info-list">
+            {
+              prize.members.map((m) => (
+                <li>
+                  <strong>{m.name}</strong>
+                  {m.nameJa ? <span class="name-ja"> ({m.nameJa})</span> : null}
+                </li>
+              ))
+            }
+            <li>{prize.organization}</li>
+          </ul>
+        </div>
+
+        <div class="prize-info-block">
+          <h2 class="section-subtitle">Thông tin giải thưởng:</h2>
+          <dl class="facts-list">
+            {
+              prize.facts.map((f) => (
+                <div class="fact-row">
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="prize-desc-block">
+          <h2 class="section-subtitle">Thuyết minh:</h2>
+          <p class="description-text">{prize.description}</p>
+        </div>
+
+        <div class="prize-sources">
+          <h2 class="section-subtitle">Nguồn tham khảo:</h2>
+          <ul class="source-list">
+            {
+              prize.sources.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label} <span class="ext" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Image cell -->
+      <figure class="prize-figure">
+        <div class="image-cell" tabindex="0" role="button" aria-label="Phóng to bảng phương án">
+          <img
+            src={prize.image}
+            alt={prize.imageAlt}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="image-caption">{prize.imageCaption}</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div
+    id="prize-lightbox"
+    class="lightbox"
+    aria-hidden="true"
+    role="dialog"
+    aria-label="Image preview"
+  >
+    <button class="lightbox-close" aria-label="Close preview">&times;</button>
+    <div class="lightbox-content">
+      <img id="prize-lightbox-img" src="" alt={prize.imageAlt} />
+    </div>
+  </div>
+
+  <script>
+    function initPrizeLightbox() {
+      const lightbox = document.getElementById("prize-lightbox");
+      const lightboxImg = document.getElementById("prize-lightbox-img");
+      const closeBtn = document.querySelector("#prize-lightbox .lightbox-close");
+      const cell = document.querySelector(".image-cell");
+      const sourceImg = document.querySelector(".image-cell img");
+      if (
+        !lightbox ||
+        !(lightboxImg instanceof HTMLImageElement) ||
+        !closeBtn ||
+        !cell ||
+        !(sourceImg instanceof HTMLImageElement)
+      )
+        return;
+
+      function openLightbox() {
+        lightboxImg!.src = sourceImg!.src;
+        lightbox!.setAttribute("aria-hidden", "false");
+      }
+      function closeLightbox() {
+        lightbox!.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+          if (lightbox!.getAttribute("aria-hidden") === "true") {
+            lightboxImg!.src = "";
+          }
+        }, 350);
+      }
+
+      cell.addEventListener("click", openLightbox);
+      cell.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox();
+        }
+      });
+      closeBtn.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          lightbox!.getAttribute("aria-hidden") === "false"
+        ) {
+          closeLightbox();
+        }
+      });
+    }
+
+    window.addEventListener("load", initPrizeLightbox);
+    window.addEventListener("pageshow", initPrizeLightbox);
+    if (document.readyState === "complete") {
+      initPrizeLightbox();
+    } else {
+      window.addEventListener("DOMContentLoaded", initPrizeLightbox);
+    }
+  </script>
+</Layout>
+
+<style is:global>
+  .prize-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0.5rem min(15vw, 8rem) clamp(3rem, 6vh, 5rem);
+    /* page fits 100svh; long content scrolls inside this container only */
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .prize-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prize-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+    width: 100%;
+  }
+
+  .prize-text-cell {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.1rem, 2.6vh, 1.75rem);
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--soft-ink);
+    font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .prize-title {
+    margin: 0;
+    font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .prize-title-ja {
+    margin-left: 0.6em;
+    color: var(--soft-ink);
+    font-size: 0.6em;
+    font-weight: 400;
+  }
+
+  .prize-competition {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .competition-meta {
+    color: var(--soft-ink);
+    font-weight: 400;
+    font-size: 0.92em;
+  }
+
+  .prize-theme {
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border-left: 2px solid var(--ink);
+    background: #fafafa;
+    color: var(--soft-ink);
+    font-size: clamp(0.875rem, 0.95vw, 1rem);
+    line-height: 1.6;
+  }
+
+  .prize-theme strong {
+    color: var(--ink);
+  }
+
+  .section-subtitle {
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    font-size: clamp(0.92rem, 1.05vw, 1.12rem);
+    font-weight: 700;
+  }
+
+  .info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--soft-ink);
+    font-size: clamp(0.875rem, 0.95vw, 1rem);
+    line-height: 1.65;
+  }
+
+  .info-list li {
+    margin-bottom: 0.4rem;
+  }
+
+  .info-list strong {
+    color: var(--ink);
+  }
+
+  .name-ja {
+    color: var(--faint-ink);
+    font-size: 0.9em;
+  }
+
+  .facts-list {
+    margin: 0;
+    border-top: 1px solid var(--hairline);
+    font-size: clamp(0.875rem, 0.95vw, 1rem);
+    line-height: 1.55;
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 34%) 1fr;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .fact-row dt {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .fact-row dd {
+    margin: 0;
+    color: var(--soft-ink);
+  }
+
+  .description-text {
+    margin: 0;
+    color: var(--soft-ink);
+    font-size: clamp(0.875rem, 0.95vw, 1rem);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .source-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(0.875rem, 0.95vw, 1rem);
+    line-height: 1.65;
+  }
+
+  .source-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .source-list a {
+    color: var(--soft-ink);
+    border-bottom: 1px solid var(--hairline);
+    transition: color 140ms ease, border-color 140ms ease;
+  }
+
+  .source-list a:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .source-list .ext {
+    color: var(--faint-ink);
+    font-size: 0.85em;
+  }
+
+  /* ── Image cell ── */
+  .prize-figure {
+    margin: 0;
+    position: sticky;
+    top: 0;
+  }
+
+  .image-cell {
+    overflow: hidden;
+    background: #f5f5f5;
+    border: 1px solid #e6e6e6;
+    cursor: zoom-in;
+  }
+
+  .image-cell img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .image-cell:hover img {
+    transform: scale(1.02);
+  }
+
+  .image-caption {
+    margin-top: 0.6rem;
+    color: var(--faint-ink);
+    font-size: clamp(0.8rem, 0.88vw, 0.92rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* ── Lightbox (shared pattern with project detail) ── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(27, 27, 27, 0.95);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lightbox[aria-hidden="false"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    z-index: 102;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: var(--font-site);
+    font-size: 2.5rem;
+    font-weight: 200;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .lightbox-close:hover {
+    color: #cccccc;
+    transform: rotate(90deg);
+  }
+
+  .lightbox-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 90vw;
+    max-height: 85vh;
+    transform: scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lightbox[aria-hidden="false"] .lightbox-content {
+    transform: scale(1);
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .prize-container {
+      padding-left: clamp(1.25rem, 4vw, 3rem);
+      padding-right: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .prize-grid {
+      grid-template-columns: 1fr;
+      gap: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .prize-figure {
+      position: static;
+      max-width: 34rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .fact-row {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .lightbox-close {
+      top: 1rem;
+      right: 1rem;
+      font-size: 2rem;
+    }
+  }
+</style>

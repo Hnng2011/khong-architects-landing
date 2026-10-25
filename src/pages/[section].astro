@@ -4,7 +4,7 @@ import Layout from "../layouts/Layout.astro";
 export function getStaticPaths() {
   const staticPages = {
     concept: "Concept",
-    prize: "Prize",
+    // prize now has its own page: src/pages/prize/index.astro
   };
 
   return Object.entries(staticPages).map(([section, title]) => ({
