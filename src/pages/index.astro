@@ -70,10 +70,25 @@ const contactEmail = "khongarch@gmail.com";
   }
 
   .brand-wrapper {
+    /* Align the red circle's top edge with the ink top of the "Project" nav text.
+       Nav ink top = header padding + half-leading + (font ascent - cap height).
+       Cutive Mono metrics measured in-browser: contentH = 1.147em, cap = 0.604em,
+       font ascent = 0.845em → ascent-cap = 0.241em. */
+    --nav-fs: clamp(1rem, 1.15vw, 1.35rem);
+    --nav-box-h: max(1.6rem, 1.24 * var(--nav-fs));
+    --nav-ink-top: calc(
+      clamp(1.25rem, 2.8vh, 2rem)
+      + (var(--nav-box-h) - 1.147 * var(--nav-fs)) / 2
+      + 0.241 * var(--nav-fs)
+    );
+    /* The JPG has ~10.3% baked-in white space above the red circle (content bbox
+       measured at y=264 of 2560px), so shift the box up by that amount. */
+    --brand-w: clamp(150px, 20vw, 300px); /* fluid between 150px and 300px */
     position: absolute;
-    width: clamp(240px, 23vw, 470px);
+    width: var(--brand-w);
+    aspect-ratio: 1 / 1; /* square 1:1 box */
     max-width: calc(100vw - 2rem);
-    top: -30px;
+    top: calc(var(--nav-ink-top) - 0.103 * var(--brand-w));
     left: 50%;
     z-index: 4;
     display: block;
@@ -85,7 +100,8 @@ const contactEmail = "khongarch@gmail.com";
   .brand {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain; /* keep the full logo inside the square */
   }
 
   /* ── Lotus band ── */
@@ -124,8 +140,9 @@ const contactEmail = "khongarch@gmail.com";
     }
 
     .brand-wrapper {
-      width: min(55vw, 235px);
-      top: 17px;
+      --brand-w: clamp(150px, 55vw, 300px); /* fluid between 150px and 300px */
+      width: var(--brand-w);
+      top: calc(40px - 0.103 * var(--brand-w)); /* visible logo top stays 40px down */
     }
 
     .lotus {

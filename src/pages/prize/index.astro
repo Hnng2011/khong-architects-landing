@@ -108,8 +108,13 @@ const ogImage = `https://khongvietnam.com${prize.image}`;
       <figure class="prize-figure">
         <div class="image-cell" tabindex="0" role="button" aria-label="Phóng to bảng phương án">
           <img
-            src={prize.image}
+            src={prize.imageFullHd}
+            srcset={`${prize.imageMobile} 780w, ${prize.imageFullHd} 1200w, ${prize.image2k} 1600w`}
+            sizes="(max-width: 1024px) 92vw, 40vw"
+            data-full={prize.image2k}
             alt={prize.imageAlt}
+            width="1200"
+            height="1877"
             loading="eager"
             decoding="async"
           />
@@ -150,7 +155,8 @@ const ogImage = `https://khongvietnam.com${prize.image}`;
         return;
 
       function openLightbox() {
-        lightboxImg!.src = sourceImg!.src;
+        /* Zoom view always loads the highest-resolution variant */
+        lightboxImg!.src = sourceImg!.dataset.full || sourceImg!.currentSrc;
         lightbox!.setAttribute("aria-hidden", "false");
       }
       function closeLightbox() {
@@ -258,7 +264,7 @@ const ogImage = `https://khongvietnam.com${prize.image}`;
   .competition-meta {
     color: var(--soft-ink);
     font-weight: 400;
-    font-size: 0.92em;
+    font-size: max(0.875rem, 0.95em);
   }
 
   .prize-theme {
@@ -301,7 +307,7 @@ const ogImage = `https://khongvietnam.com${prize.image}`;
 
   .name-ja {
     color: var(--faint-ink);
-    font-size: 0.9em;
+    font-size: max(0.875rem, 0.9em);
   }
 
   .facts-list {
@@ -362,7 +368,7 @@ const ogImage = `https://khongvietnam.com${prize.image}`;
 
   .source-list .ext {
     color: var(--faint-ink);
-    font-size: 0.85em;
+    font-size: max(0.875rem, 0.85em);
   }
 
   /* ── Image cell ── */
@@ -394,7 +400,7 @@ const ogImage = `https://khongvietnam.com${prize.image}`;
   .image-caption {
     margin-top: 0.6rem;
     color: var(--faint-ink);
-    font-size: clamp(0.8rem, 0.88vw, 0.92rem);
+    font-size: clamp(0.875rem, 0.9vw, 1rem);
     line-height: 1.5;
     text-align: center;
   }

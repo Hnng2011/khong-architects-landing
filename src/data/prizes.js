@@ -29,6 +29,9 @@
  * @property {PrizePerson[]} members
  * @property {string} organization
  * @property {string} image
+ * @property {string} imageMobile
+ * @property {string} imageFullHd
+ * @property {string} image2k
  * @property {string} imageAlt
  * @property {string} imageCaption
  * @property {PrizeFact[]} facts
@@ -54,6 +57,10 @@ export const prizes = [
     organization:
       "Giao Nam Construction and Design Consultation Company Limited, Viet Nam",
     image: "/hotlink-ok/prize-central-glass-43rd.png",
+    /* AI-upscaled (Real-ESRGAN) variants — served via srcset per screen resolution */
+    imageMobile: "/hotlink-ok/prize-central-glass-43rd-mobile.webp",
+    imageFullHd: "/hotlink-ok/prize-central-glass-43rd-fullhd.webp",
+    image2k: "/hotlink-ok/prize-central-glass-43rd-2k.webp",
     imageAlt:
       "Bảng phương án đoạt giải: sơ đồ quy hoạch ven sông và phối cảnh dãy nhà phố mái dốc bên mặt nước",
     imageCaption: "Bảng phương án đoạt giải — bấm để phóng to",

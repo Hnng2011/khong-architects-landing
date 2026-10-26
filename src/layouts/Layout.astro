@@ -291,7 +291,7 @@ const contact = {
     padding: 10px 1rem max(12px, env(safe-area-inset-bottom));
     background: var(--paper);
     color: var(--soft-ink);
-    font-size: clamp(0.66rem, 0.82vw, 0.92rem);
+    font-size: clamp(0.875rem, 0.9vw, 1rem); /* 14px floor — site-wide minimum text size */
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
@@ -383,13 +383,13 @@ const contact = {
     }
 
     .site-footer {
-      font-size: clamp(0.42rem, 1.75vw, 0.68rem);
+      font-size: clamp(0.875rem, 3.6vw, 1rem); /* keep the 14px floor on mobile too */
       letter-spacing: -0.01em;
       padding: 0.7rem 0.75rem max(1rem, env(safe-area-inset-bottom));
     }
 
     .site-footer .footer-address {
-      white-space: nowrap;
+      white-space: normal; /* 14px floor makes the line wider than small phones — let it wrap */
       width: 100%;
     }
 
