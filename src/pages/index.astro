@@ -85,7 +85,26 @@ const contactEmail = "khongarch@gmail.com";
     );
     /* The 2026 logo artwork is cropped tight (circle starts at y=10 of 2560px)
        and is taller than wide, so inside the square box it touches the top edge. */
-    --brand-w: clamp(150px, 20vw, 300px); /* fluid between 150px and 300px */
+    /* Keep the logo clear of the lotus on wide / short screens (2K, ultrawide,
+       laptops with browser chrome). The lotus spans 100vw at its native ratio
+       (798/1800 → 44.33vw tall), sits on the landing bottom and is pushed down
+       0.6rem, so a lotus row at fraction y of the image is at
+       landing-h - (1 - y) * 44.33vw + 0.6rem.
+       How high the ink reaches depends on how wide a centre band the logo covers
+       (measured on lotus-linework.avif, band half-width → topmost ink):
+         ±6% → 0.316   ±8% → 0.252   ±9.5% → 0.228   any → 0.214
+       Logo visible half-width = 0.474 * brand-w (artwork is 2429×2560), +0.5% margin.
+       Each --fit-* is a size that is safe for its band; the logo takes the largest,
+       keeping a 0.75rem gap above the ink. */
+    --landing-h: max(100svh, 780px);
+    --fit-a: min(11.58vw, calc(var(--landing-h) - 30.32vw - var(--nav-ink-top) - 0.15rem));
+    --fit-b: min(15.79vw, calc(var(--landing-h) - 33.16vw - var(--nav-ink-top) - 0.15rem));
+    --fit-c: min(18.95vw, calc(var(--landing-h) - 34.22vw - var(--nav-ink-top) - 0.15rem));
+    --fit-d: calc(var(--landing-h) - 34.84vw - var(--nav-ink-top) - 0.15rem);
+    --brand-w: max(
+      120px,
+      min(clamp(150px, 20vw, 300px), max(var(--fit-a), var(--fit-b), var(--fit-c), var(--fit-d)))
+    ); /* fluid up to 300px, shrinks only when the lotus would touch it */
     position: absolute;
     width: var(--brand-w);
     aspect-ratio: 1 / 1; /* square 1:1 box */

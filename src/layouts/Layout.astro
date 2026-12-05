@@ -354,6 +354,16 @@ const contact = {
     padding-inline: clamp(1.25rem, 3vw, 3rem);
   }
 
+  /* On wide, short screens (21:9) the top-right lotus leaf reaches the menu —
+     a soft paper-coloured halo keeps the words readable over the linework. */
+  .home-page .nav-link {
+    text-shadow:
+      0 0 0.12em var(--paper),
+      0 0 0.3em var(--paper),
+      0 0 0.6em var(--paper),
+      0 0 0.9em var(--paper);
+  }
+
   @media (max-width: 768px) {
     .home-page .site-footer {
       position: relative;
