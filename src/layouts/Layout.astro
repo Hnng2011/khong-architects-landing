@@ -24,8 +24,8 @@ const {
 const canonicalUrl = `https://khongvietnam.com${canonicalPath}`;
 
 const navItems = [
-  { label: "Project", href: "/project/" },
   { label: "Concept", href: "/concept/" },
+  { label: "Project", href: "/project/" },
   { label: "Prize", href: "/prize/" },
 ];
 
@@ -69,8 +69,6 @@ const contact = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://khongvietnam.com/hotlink-ok/og-image.jpg" />
 
-    <link rel="preload" href="/hotlink-ok/khong-logo-new.jpg" as="image" />
-
     <title>{title}</title>
     <slot name="structured-data" />
   </head>
@@ -84,10 +82,10 @@ const contact = {
         aria-label="KHONG architects — back to home"
       >
         <img
-          src="/hotlink-ok/khong-logo-mark.png"
+          src="/hotlink-ok/khong-logo-2026-480.webp"
           alt=""
-          width="434"
-          height="485"
+          width="480"
+          height="506"
           decoding="async"
         />
       </a>
@@ -133,6 +131,17 @@ const contact = {
     /* Single typeface across titles AND body text */
     --font-site: "Cutive Mono", "Courier New", monospace;
     --header-h: clamp(3.4rem, 7vh, 5rem);
+    /* Inner pages: header, project grid, project detail and prize share one
+       content box so the logo / menu line up with the content edges. */
+    --content-max: 1800px;
+    --gutter: min(15vw, 8rem);
+    --placeholder: #b9b8b6; /* grey cell for photos the studio has not sent yet */
+  }
+
+  @media (max-width: 1024px) {
+    :root {
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+    }
   }
 
   * {
@@ -212,14 +221,14 @@ const contact = {
     border: 0;
   }
 
-  /* ── Header: small brand logo left, menu pinned top-right (desktop reference layout) ── */
+  /* ── Header: full logo (home link) left, menu top-right — both on the content edges ── */
   .site-header {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 1800px;
+    max-width: var(--content-max);
     margin: 0 auto;
-    padding: clamp(1.25rem, 2.8vh, 2rem) clamp(1.25rem, 3vw, 3rem) 0.5rem;
+    padding: clamp(1.25rem, 2.8vh, 2rem) var(--gutter) 0.5rem;
     display: flex;
     justify-content: flex-end;
     align-items: flex-start;
@@ -235,7 +244,8 @@ const contact = {
   .nav-brand img {
     display: block;
     width: auto;
-    height: clamp(2.1rem, 4.2vh, 3rem);
+    /* Full logo (mark + wordmark), roughly 1.2x the height of the 3-line menu */
+    height: clamp(4.75rem, 3.5rem + 2.6vw, 6.75rem);
     object-fit: contain;
   }
 
@@ -341,6 +351,7 @@ const contact = {
     top: 0;
     right: 0;
     left: 0;
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
   }
 
   @media (max-width: 768px) {
@@ -349,7 +360,8 @@ const contact = {
     }
 
     .home-page .site-header {
-      top: 300px;
+      /* Below the logo (40px + its fluid width, see index.astro), never above 300px */
+      top: max(300px, calc(40px + clamp(150px, 55vw, 300px) + 1.5rem));
       right: 0;
       left: 0;
       max-width: none;
@@ -362,18 +374,6 @@ const contact = {
       gap: 0.7rem;
       font-size: 26px;
       text-align: center;
-    }
-
-    .home-page .nav-concept {
-      order: 1;
-    }
-
-    .home-page .nav-project {
-      order: 2;
-    }
-
-    .home-page .nav-prize {
-      order: 3;
     }
 
     .site-footer address {

@@ -16,8 +16,8 @@ const contactEmail = "khongarch@gmail.com";
       "@type": "ArchitecturalStudio",
       "name": "KHONG architects",
       "url": "https://khongvietnam.com/",
-      "logo": "https://khongvietnam.com/hotlink-ok/khong-logo-new.jpg",
-      "image": "https://khongvietnam.com/hotlink-ok/khong-logo-new.jpg",
+      "logo": "https://khongvietnam.com/hotlink-ok/khong-logo-2026.jpg",
+      "image": "https://khongvietnam.com/hotlink-ok/khong-logo-2026.jpg",
       "description": "KHONG architects is an architecture design studio based in Ho Chi Minh City, Viet Nam.",
       "address": {
         "@type": "PostalAddress",
@@ -34,10 +34,12 @@ const contactEmail = "khongarch@gmail.com";
     <a class="brand-wrapper" href="/" aria-label="KHONG architects — back to home">
       <img
         class="brand"
-        src="/hotlink-ok/khong-logo-new.jpg"
+        src="/hotlink-ok/khong-logo-2026-960.webp"
+        srcset="/hotlink-ok/khong-logo-2026-480.webp 480w, /hotlink-ok/khong-logo-2026-960.webp 960w"
+        sizes="(max-width: 768px) min(55vw, 300px), min(20vw, 300px)"
         alt=""
-        width="2215"
-        height="2560"
+        width="960"
+        height="1012"
         decoding="async"
         fetchpriority="high"
       />
@@ -81,14 +83,14 @@ const contactEmail = "khongarch@gmail.com";
       + (var(--nav-box-h) - 1.147 * var(--nav-fs)) / 2
       + 0.241 * var(--nav-fs)
     );
-    /* The JPG has ~10.3% baked-in white space above the red circle (content bbox
-       measured at y=264 of 2560px), so shift the box up by that amount. */
+    /* The 2026 logo artwork is cropped tight (circle starts at y=10 of 2560px)
+       and is taller than wide, so inside the square box it touches the top edge. */
     --brand-w: clamp(150px, 20vw, 300px); /* fluid between 150px and 300px */
     position: absolute;
     width: var(--brand-w);
     aspect-ratio: 1 / 1; /* square 1:1 box */
     max-width: calc(100vw - 2rem);
-    top: calc(var(--nav-ink-top) - 0.103 * var(--brand-w));
+    top: var(--nav-ink-top);
     left: 50%;
     z-index: 4;
     display: block;
@@ -142,7 +144,7 @@ const contactEmail = "khongarch@gmail.com";
     .brand-wrapper {
       --brand-w: clamp(150px, 55vw, 300px); /* fluid between 150px and 300px */
       width: var(--brand-w);
-      top: calc(40px - 0.103 * var(--brand-w)); /* visible logo top stays 40px down */
+      top: 40px; /* visible logo top stays 40px down */
     }
 
     .lotus {

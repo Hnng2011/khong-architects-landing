@@ -18,11 +18,13 @@ export function getStaticPaths() {
 }
 
 const { project, prevProject, nextProject } = Astro.props;
+const description = `${project.title} - Architectural project by KHONG architects, ${project.info.address}`;
+const firstPhoto = project.images.find(Boolean) ?? project.thumbnail;
 ---
 
 <Layout
   title={`${project.title} | KHONG architects`}
-  description={`${project.title} - Architectural project by KHONG architects in Ho Chi Minh City, Viet Nam.`}
+  description={description}
   canonicalPath={`/project/${project.slug}/`}
   active="Project"
   scrollPage
@@ -32,8 +34,8 @@ const { project, prevProject, nextProject } = Astro.props;
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       "name": project.title,
-      "description": project.description,
-      "image": project.thumbnail,
+      "description": description,
+      "image": firstPhoto,
       "url": `https://khongvietnam.com/project/${project.slug}/`,
       "creator": {
         "@type": "ArchitecturalStudio",
@@ -56,16 +58,8 @@ const { project, prevProject, nextProject } = Astro.props;
           <h2 class="section-subtitle">Thông tin dự án:</h2>
           <ul class="info-list">
             <li><strong>Địa chỉ:</strong> {project.info.address}</li>
-            <li class="info-meta-row">
-              <span><strong>Diện tích:</strong> {project.info.area}</span>
-              <span><strong>Năm hoàn thành:</strong> {project.info.year}</span>
-            </li>
+            <li><strong>Năm hoàn thành:</strong> {project.info.year}</li>
           </ul>
-        </div>
-
-        <div class="project-desc-block">
-          <h2 class="section-subtitle">Thuyết minh dự án:</h2>
-          <p class="description-text">{project.description}</p>
         </div>
 
         <nav class="project-pager" aria-label="Project navigation">
@@ -75,18 +69,22 @@ const { project, prevProject, nextProject } = Astro.props;
         </nav>
       </div>
 
-      <!-- Image cells -->
+      <!-- Image cells — `null` = photo not sent yet → plain grey square -->
       {
-        project.images.map((imgUrl, i) => (
-          <div class="image-cell">
-            <img
-              src={imgUrl}
-              alt={`${project.title} image view ${i + 1}`}
-              loading={i < 2 ? "eager" : "lazy"}
-              decoding="async"
-            />
-          </div>
-        ))
+        project.images.map((imgUrl, i) =>
+          imgUrl ? (
+            <div class="image-cell">
+              <img
+                src={imgUrl}
+                alt={`${project.title} image view ${i + 1}`}
+                loading={i < 4 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="image-cell image-cell--pending" aria-hidden="true" />
+          )
+        )
       }
     </div>
   </div>
@@ -114,7 +112,7 @@ const { project, prevProject, nextProject } = Astro.props;
         return;
       }
 
-      desc.style.gridRowEnd = "span 1";
+      desc.style.gridRowEnd = "span 2";
 
       const gridStyles = window.getComputedStyle(grid);
       const gridWidth = grid.clientWidth;
@@ -126,7 +124,8 @@ const { project, prevProject, nextProject } = Astro.props;
 
       const descHeight = desc.scrollHeight;
 
-      const span = Math.ceil((descHeight + 10) / (cellHeight + gap));
+      // Always at least two rows so the info block sits beside the first 2×2 photos
+      const span = Math.max(2, Math.ceil((descHeight + 10) / (cellHeight + gap)));
       desc.style.gridRowEnd = `span ${span}`;
     }
 
@@ -235,9 +234,9 @@ const { project, prevProject, nextProject } = Astro.props;
 <style is:global>
   .detail-container {
     width: 100%;
-    max-width: 1800px;
+    max-width: var(--content-max);
     margin: 0 auto;
-    padding: 0.5rem min(15vw, 8rem) clamp(3rem, 6vh, 5rem);
+    padding: 0.5rem var(--gutter) clamp(3rem, 6vh, 5rem);
   }
 
   /* Grid Layout Detail */
@@ -251,7 +250,7 @@ const { project, prevProject, nextProject } = Astro.props;
 
   .project-desc-cell {
     grid-column: 1 / 3;
-    grid-row-start: 1;
+    grid-row: 1 / span 2;
     padding-right: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -286,26 +285,8 @@ const { project, prevProject, nextProject } = Astro.props;
     margin-bottom: 0.4rem;
   }
 
-  .info-meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .info-list strong,
-  .description-text strong {
+  .info-list strong {
     color: var(--ink);
-  }
-
-  .description-text {
-    font-size: clamp(0.875rem, 0.95vw, 1rem);
-    line-height: 1.7;
-    color: var(--soft-ink);
-    margin: 0;
-    white-space: pre-line;
   }
 
   .project-pager {
@@ -350,13 +331,14 @@ const { project, prevProject, nextProject } = Astro.props;
     transform: scale(1.03);
   }
 
+  .image-cell--pending {
+    background: var(--placeholder);
+    border-color: transparent;
+    cursor: default;
+  }
+
   /* ── Responsive ── */
   @media (max-width: 1024px) {
-    .detail-container {
-      padding-left: clamp(1.25rem, 4vw, 3rem);
-      padding-right: clamp(1.25rem, 4vw, 3rem);
-    }
-
     .project-detail-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -368,9 +350,10 @@ const { project, prevProject, nextProject } = Astro.props;
     }
   }
 
+  /* Phones keep the two-column photo grid (same look as desktop, just narrower) */
   @media (max-width: 520px) {
     .project-detail-grid {
-      grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
 
     .project-pager {
